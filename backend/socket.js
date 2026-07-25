@@ -1,5 +1,7 @@
 import { Server } from "socket.io";
 
+import roomSocket from "./sockets/room.socket.js";
+
 const initializeSocket = (server) => {
 
     const io = new Server(server, {
@@ -11,15 +13,17 @@ const initializeSocket = (server) => {
 
     io.on("connection", (socket) => {
 
-        console.log(`✅ User Connected: ${socket.id}`);
+        console.log(`✅ Connected : ${socket.id}`);
+
+        // Register Room Events
+        roomSocket(io, socket);
 
         socket.on("disconnect", () => {
-            console.log(`❌ User Disconnected: ${socket.id}`);
+            console.log(`❌ Disconnected : ${socket.id}`);
         });
 
     });
 
-    return io;
 };
 
 export default initializeSocket;
