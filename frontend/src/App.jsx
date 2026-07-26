@@ -1,6 +1,6 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Home from './pages/Home.jsx';
-import CanvasRoom from './pages/CanvasRoom.jsx';
+import CanvasRoom from './pages/Canvas.jsx';
 
 export default function App() {
     return (

@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import socketManager from '../socket/SocketManager.js';
+import socketManager from '../socket/socket.manager.js';
 import { SERVER_URL } from '../config.js';
-import { generateUserColor } from '../utils/generateUserColor.js';
-import { drawSegment, eraseAt, renderStroke } from '../canvas/strokeRenderer.js';
+import { generateUserColor } from '../utils/generate.usercolor.js';
+import { drawSegment, eraseAt, renderStroke } from '../canvas/StrokeRender.js';
 
 const MAX_LOCAL_HISTORY = 50;
 const UNDO_REDO_DEBOUNCE_MS = 500;

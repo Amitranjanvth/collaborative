@@ -1,7 +1,7 @@
-import useCollaborativeCanvas from '../hooks/useCollaborativeCanvas.js';
+import useCollaborativeCanvas from '../hooks/useCollaborator.js';
 import Navbar from '../components/Navbar.jsx';
 import Toolbar from '../components/Toolbar.jsx';
-import InfoBar from '../components/InfoBar.jsx';
+import InfoBar from '../components/Infobar.jsx';
 import CursorLayer from '../components/CursorLayer.jsx';
 import './Canvas.css';
 
