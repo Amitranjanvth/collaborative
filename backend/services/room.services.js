@@ -1,42 +1,76 @@
-import rooms from "../managers/roomManager.js";
+import Room from '../models/Room.js';
 
-// Create a new room
-export const createRoom = (roomId, roomData = {}) => {
-
-    if (rooms.has(roomId)) {
-        return rooms.get(roomId);
+/**
+ * Owns the in-memory collection of rooms and exposes
+ * a small API for creating/joining/leaving rooms.
+ */
+class RoomService {
+    constructor() {
+        this.rooms = new Map();
     }
 
-    const room = {
-        roomId,
-        users: new Map(),
-        drawingHistory: [],
-        redoStack: [],
-        createdAt: new Date(),
-        ...roomData
-    };
+    createRoom(roomId, roomName, capacity) {
+        if (!this.rooms.has(roomId)) {
+            this.rooms.set(roomId, new Room(roomId, roomName, capacity));
+            console.log(`Room created: ${roomName} (${roomId})`);
+        }
+        return this.rooms.get(roomId);
+    }
 
-    rooms.set(roomId, room);
+    getRoom(roomId) {
+        return this.rooms.get(roomId);
+    }
 
-    return room;
-};
+    roomExists(roomId) {
+        return this.rooms.has(roomId);
+    }
 
-// Get room
-export const getRoom = (roomId) => {
-    return rooms.get(roomId);
-};
+    addUserToRoom(roomId, userId, userName, userColor) {
+        const room = this.getRoom(roomId);
+        if (!room) return false;
 
-// Delete room
-export const deleteRoom = (roomId) => {
-    rooms.delete(roomId);
-};
+        const added = room.addUser(userId, userName, userColor);
+        if (added) {
+            console.log(`${userName} joined room ${roomId} (${room.getUserCount()}/${room.capacity})`);
+        }
+        return added;
+    }
 
-// Check room exists
-export const roomExists = (roomId) => {
-    return rooms.has(roomId);
-};
+    removeUserFromRoom(roomId, userId) {
+        const room = this.getRoom(roomId);
+        if (!room) return null;
 
-// Get all rooms
-export const getAllRooms = () => {
-    return rooms;
-};
+        const user = room.removeUser(userId);
+        if (user) {
+            console.log(`${user.name} left room ${roomId}`);
+        }
+
+        if (room.isEmpty()) {
+            this.rooms.delete(roomId);
+            console.log(`Room deleted: ${roomId}`);
+        }
+
+        return user;
+    }
+
+    getRoomUsers(roomId) {
+        const room = this.getRoom(roomId);
+        return room ? room.getUsersList() : [];
+    }
+
+    getStats() {
+        return {
+            totalRooms: this.rooms.size,
+            totalUsers: Array.from(this.rooms.values()).reduce((sum, room) => sum + room.getUserCount(), 0),
+            rooms: Array.from(this.rooms.values()).map((room) => ({
+                roomId: room.roomId,
+                roomName: room.roomName,
+                users: room.getUserCount(),
+                capacity: room.capacity
+            }))
+        };
+    }
+}
+
+// Shared singleton — one instance for the whole app.
+export default new RoomService();
