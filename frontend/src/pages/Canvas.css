@@ -1,9 +1,9 @@
 .canvas-page {
-    --primary-color: #59afd4;
-    --secondary-color: #1e3c72;
-    --accent-color: #254c64;
-    --danger-color: #1f5d81;
-    --success-color: #124563;
+    --primary-color: #3095a2;
+    --secondary-color: #36b475;
+    --accent-color: #9337ac;
+    --danger-color: #c28c6f;
+    --success-color: #d7ef9b;
     --bg-dark: #1a1a2e;
     --bg-light: #f8fafc;
     --text-light: #fff;
@@ -23,13 +23,13 @@
 .canvas-page .navbar {
     background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
     color: var(--text-light);
-    padding: 18px 25px;
+    padding: 10px 25px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     box-shadow: 0 4px 20px rgba(126, 34, 206, 0.3);
     flex-wrap: wrap;
-    gap: 15px;
+    gap: 10px;
     position: relative;
     z-index: 100;
 }
@@ -150,7 +150,15 @@
     gap: 12px;
     padding-bottom: 20px;
     border-bottom: 2px solid var(--border-color);
+  
 }
+.canvas-page .tool-group:hover {
+    background: rgba(0, 0, 0, 0.02);
+    border-radius: 10px;
+    padding: 12px;
+    transition: all 0.3s ease;
+}
+
 
 .canvas-page .tool-group:last-child {
     border-bottom: none;
@@ -329,7 +337,7 @@
 }
 
 .canvas-page .info-bar {
-    background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+    background: linear-gradient(135deg, #77358b 0%, #236951 100%);
     color: var(--text-light);
     padding: 12px 25px;
     display: flex;

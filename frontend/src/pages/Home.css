@@ -1,6 +1,6 @@
 .home-page {
     font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #7e22ce 100%);
+    background: linear-gradient(135deg, #c43491 0%, #488afc 50%, #eae85b 100%);
     min-height: 100vh;
     display: flex;
     align-items: center;
@@ -41,43 +41,75 @@
 
 .home-page .container {
     width: 100%;
-    max-width: 550px;
     position: relative;
     z-index: 1;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content:space-around;
+
+    gap: 20px;
+    padding-left: 12vw;
+    padding-right: 5vw;
+
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Tablet */
+@media (max-width: 992px) {
+    .home-page .container {
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 40px 20px;
+        gap: 40px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+    .home-page .container {
+        padding: 20px 15px;
+        gap: 25px;
+    }
 }
 
 .home-page .header {
-    text-align: center;
     margin-bottom: 35px;
     color: white;
     animation: fadeInDown 0.8s ease-out;
+     flex: 1;
+    text-align: left;
 }
 
 .home-page .header h1 {
-    font-size: 2.8rem;
-    margin-bottom: 12px;
-    text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.3);
+    font-size: 3.2rem;
+    margin-bottom: 5px;
+    text-shadow: 3px 3px 10px rgba(9, 9, 9, 0.3);
     letter-spacing: 2px;
     font-weight: 800;
-    background: linear-gradient(to right, #fff, #a78bfa);
+    background: linear-gradient(to right, #f7f2f2, #21c0d2);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
 }
 
 .home-page .header p {
-    font-size: 1.15rem;
-    opacity: 0.95;
-    font-weight: 300;
-    letter-spacing: 0.5px;
+    font-size: 1.3rem;
+    opacity: 1.95;
+    font-weight: 700;
+    letter-spacing: 0.6px;
 }
 
 .home-page .card {
     background: rgba(255, 255, 255, 0.95);
     backdrop-filter: blur(20px);
     border-radius: 20px;
-    padding: 45px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    padding: 20px;
+    box-shadow: 0 20px 60px rgba(151, 232, 215, 0.3);
     animation: fadeInUp 0.8s ease-out;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
     border: 1px solid rgba(255, 255, 255, 0.3);
@@ -89,15 +121,15 @@
 }
 
 .home-page .main-card {
-    max-width: 550px;
+    flex: 1;
     margin: 0 auto;
     width: 100%;
 }
 
 .home-page .card h2 {
     color: #1e3c72;
-    margin-bottom: 10px;
-    font-size: 1.6rem;
+    margin-bottom: 7px;
+    font-size: 1.2rem;
     font-weight: 700;
 }
 

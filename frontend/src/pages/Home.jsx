@@ -4,7 +4,7 @@ import { generateRoomId } from '../utils/generate.roomId.js';
 
 import '../pages/Home.css';
 
-const ROOM_ID_LENGTH = 12;
+const ROOM_ID_LENGTH = 6;
 
 export default function Home() {
     const navigate = useNavigate();
@@ -76,8 +76,8 @@ export default function Home() {
         <div className="home-page">
             <div className="container">
                 <div className="header">
-                    <h1>Collaborative Canvas</h1>
-                    <p>Draw together in real-time with your team</p>
+                    <h1>DrawVerse</h1>
+                    <p>Create. Collaborate. Draw Together.</p>
                 </div>
 
                 <div className="card main-card">
@@ -165,9 +165,7 @@ export default function Home() {
                     </div>
                 </div>
 
-                <div className="footer">
-                    <p>Start collaborating now! Draw, share, create together.</p>
-                </div>
+             
             </div>
         </div>
     );

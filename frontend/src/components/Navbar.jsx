@@ -4,10 +4,10 @@ export default function Navbar({ roomId, userName, remoteUsers, onToggleFullscre
     return (
         <nav className="navbar">
             <div className="navbar-left">
-                <h2 className="room-title">Collaborative Canvas</h2>
+                <h2 className="room-title">DrawVerse</h2>
                 <div className="room-info">
                     <span className="badge">Room: <strong>{roomId}</strong></span>
-                    <span className="badge">You: <strong>{userName}</strong></span>
+                    <span className="badge"><strong>{userName}</strong></span>
                 </div>
             </div>
 

@@ -1,5 +1,5 @@
 const CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
-const ROOM_ID_LENGTH = 12;
+const ROOM_ID_LENGTH = 6;
 
 export function generateRoomId() {
     let roomId = '';
