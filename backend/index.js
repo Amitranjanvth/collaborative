@@ -1,8 +1,10 @@
 import http from 'http';
 import { Server as SocketIOServer } from 'socket.io';
 import { createApp } from './app.js';
-import { registerSocketHandlers } from './sockets/index.js';
+import { registerSocketHandlers } from './socket/index.js';
 import { config } from './config/index.js';
+
+
 
 const app = createApp();
 const server = http.createServer(app);

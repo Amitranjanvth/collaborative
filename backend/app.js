@@ -1,20 +1,22 @@
-import express from "express";
-import cors from "cors";
+import express from 'express';
+import cors from 'cors';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import routes from './routes/index.js';
+import { config } from './config/index.js';
 
-const app = express();
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const publicDir = path.join(__dirname, '..', 'public');
 
-app.use(cors());
-app.use(express.json());
+export function createApp() {
+    const app = express();
 
-app.get("/", (req, res) => {
-    res.send("Collaborative Canvas Backend is Running...");
-});
+    app.use(cors({ origin: config.corsOrigin }));
+    app.use(express.json());
+    app.use(express.static(publicDir));
 
-app.get("/health", (req, res) => {
-    res.json({
-        success: true,
-        message: "Server is running"
-    });
-});
+    app.use(routes);
 
-export default app;
+    return app;
+}

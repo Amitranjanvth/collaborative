@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import roomService from '../services/roomService.js';
+import roomService from '../services/room.services.js';
 
 const router = Router();
 

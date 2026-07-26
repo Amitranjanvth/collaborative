@@ -1,4 +1,4 @@
-import { handleJoinRoom } from './handlers/roomHandlers.js';
+import { handleJoinRoom } from './handlers/roomHandler.js';
 import {
     handleDraw,
     handleDrawLine,

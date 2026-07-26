@@ -1,4 +1,4 @@
-import Room from '../models/Room.js';
+import Room from '../models/room.model.js';
 
 /**
  * Owns the in-memory collection of rooms and exposes

@@ -1,4 +1,4 @@
-import roomService from './roomService.js';
+import roomService from './room.services.js';
 
 /**
  * Handles everything related to a room's drawing history:

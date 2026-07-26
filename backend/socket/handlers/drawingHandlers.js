@@ -1,5 +1,5 @@
-import drawingService from '../../services/drawingService.js';
-import roomService from '../../services/roomService.js';
+import drawingService from '../../services/drawingServices.js';
+import roomService from '../../services/room.services.js';
 
 export function handleDraw(io, socket) {
     return (data) => {

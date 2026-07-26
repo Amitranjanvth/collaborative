@@ -1,4 +1,4 @@
-import roomService from '../../services/roomService.js';
+import roomService from '../../services/room.services.js';
 
 export function handleCursorMove(io, socket) {
     return (data) => {

@@ -1,145 +1,190 @@
-import { io } from 'socket.io-client';
+import { io } from "socket.io-client";
 
 const MAX_RECONNECT_ATTEMPTS = 5;
 const RECONNECT_DELAY = 3000;
 const CONNECT_TIMEOUT_MS = 20000;
 
-/**
- * Thin wrapper around a socket.io-client connection.
- *
- * - Exposes emit helpers that match the backend's event names exactly
- *   (join-room, draw, draw-line, clear-canvas, cursor-move, undo, redo, ping).
- * - Re-emits every server event through a local pub/sub (`on`/`off`) so
- *   React hooks/components can subscribe without touching socket.io directly.
- *
- * This is a drop-in replacement for the old public/websocket.js, minus the
- * dynamic <script> loading (socket.io-client is now an npm dependency).
- */
 class SocketManager {
     constructor() {
         this.socket = null;
         this.isConnected = false;
         this.callbacks = {};
+        this.connectPromise = null;
     }
 
-    /**
-     * @param {string} url
-     * @returns {Promise<void>} resolves once the socket has connected
-     */
     connect(url) {
-        return new Promise((resolve, reject) => {
-            if (this.socket) {
-                try {
-                    this.socket.disconnect();
-                } catch (_err) {
-                    // ignore
-                }
-            }
+        // Already connected
+        if (this.socket?.connected) {
+            return Promise.resolve();
+        }
 
+        // Connection already in progress
+        if (this.connectPromise) {
+            return this.connectPromise;
+        }
+
+        // Cleanup old socket
+        if (this.socket) {
+            this.socket.removeAllListeners();
+            this.socket.disconnect();
+            this.socket = null;
+        }
+
+        this.connectPromise = new Promise((resolve, reject) => {
             const timeoutId = setTimeout(() => {
-                reject(new Error('Socket connection timeout'));
+                this.connectPromise = null;
+                reject(new Error("Socket connection timeout"));
             }, CONNECT_TIMEOUT_MS);
 
             this.socket = io(url, {
-                transports: ['websocket', 'polling'],
+                transports: ["websocket", "polling"],
                 reconnection: true,
                 reconnectionAttempts: MAX_RECONNECT_ATTEMPTS,
                 reconnectionDelay: RECONNECT_DELAY,
                 reconnectionDelayMax: 5000,
-                autoConnect: true
+                timeout: CONNECT_TIMEOUT_MS,
+                autoConnect: true,
             });
 
-            this.socket.on('connect', () => {
-                this.isConnected = true;
+            this.socket.once("connect", () => {
+                console.log("✅ Connected:", this.socket.id);
+
                 clearTimeout(timeoutId);
-                this._emitLocal('connected');
+                this.isConnected = true;
+                this.connectPromise = null;
+
+                this._registerServerListeners();
+
+                this._emitLocal("connected");
                 resolve();
             });
 
-            this.socket.on('connect_error', (error) => {
-                if (!this.isConnected) {
-                    clearTimeout(timeoutId);
-                    reject(error);
-                }
-            });
+            this.socket.once("connect_error", (error) => {
+                console.error("❌ Connect Error:", error);
 
-            this._registerServerListeners();
+                clearTimeout(timeoutId);
+                this.connectPromise = null;
+
+                reject(error);
+            });
         });
+
+        return this.connectPromise;
     }
 
     _registerServerListeners() {
+        if (!this.socket) return;
+
         const socket = this.socket;
 
-        socket.on('disconnect', (reason) => {
+        socket.on("disconnect", (reason) => {
+            console.log("🔌 Disconnected:", reason);
+
             this.isConnected = false;
-            this._emitLocal('disconnected', reason);
+            this._emitLocal("disconnected", reason);
         });
 
-        socket.on('reconnect_attempt', () => this._emitLocal('reconnect-attempt'));
-        socket.on('reconnect_failed', () => this._emitLocal('reconnect-failed'));
+        socket.on("reconnect_attempt", () =>
+            this._emitLocal("reconnect-attempt")
+        );
 
-        // Room / presence events
-        socket.on('users-list', (data) => this._emitLocal('users-list', data));
-        socket.on('user-joined', (data) => this._emitLocal('user-joined', data));
-        socket.on('user-left', (data) => this._emitLocal('user-left', data));
-        socket.on('room-error', (data) => this._emitLocal('room-error', data));
+        socket.on("reconnect_failed", () =>
+            this._emitLocal("reconnect-failed")
+        );
 
-        // Drawing events
-        socket.on('draw', (data) => this._emitLocal('remote-draw', data));
-        socket.on('draw-line', (data) => this._emitLocal('remote-draw-line', data));
-        socket.on('clear-canvas', () => this._emitLocal('remote-clear-canvas'));
-        socket.on('drawing-history', (data) => this._emitLocal('drawing-history', data));
-        socket.on('full-history-update', (data) => this._emitLocal('full-history-update', data));
+        socket.on("users-list", (data) =>
+            this._emitLocal("users-list", data)
+        );
 
-        // Cursor events
-        socket.on('cursor-move', (data) => this._emitLocal('remote-cursor-move', data));
+        socket.on("user-joined", (data) =>
+            this._emitLocal("user-joined", data)
+        );
 
-        socket.on('pong', () => this._emitLocal('pong'));
+        socket.on("user-left", (data) =>
+            this._emitLocal("user-left", data)
+        );
+
+        socket.on("room-error", (data) =>
+            this._emitLocal("room-error", data)
+        );
+
+        socket.on("draw", (data) =>
+            this._emitLocal("remote-draw", data)
+        );
+
+        socket.on("draw-line", (data) =>
+            this._emitLocal("remote-draw-line", data)
+        );
+
+        socket.on("clear-canvas", () =>
+            this._emitLocal("remote-clear-canvas")
+        );
+
+        socket.on("drawing-history", (data) =>
+            this._emitLocal("drawing-history", data)
+        );
+
+        socket.on("full-history-update", (data) =>
+            this._emitLocal("full-history-update", data)
+        );
+
+        socket.on("cursor-move", (data) =>
+            this._emitLocal("remote-cursor-move", data)
+        );
+
+        socket.on("pong", () =>
+            this._emitLocal("pong")
+        );
     }
 
-    // ---- outgoing emitters ----
     joinRoom(data) {
-        this.socket?.emit('join-room', data);
+        this.socket?.emit("join-room", data);
     }
 
     sendDraw(data) {
-        this.socket?.emit('draw', data);
+        this.socket?.emit("draw", data);
     }
 
     sendDrawLine(data) {
-        this.socket?.emit('draw-line', data);
+        this.socket?.emit("draw-line", data);
     }
 
     clearCanvas() {
-        this.socket?.emit('clear-canvas');
+        this.socket?.emit("clear-canvas");
     }
 
     sendCursorMove(x, y) {
-        this.socket?.emit('cursor-move', { x, y });
+        this.socket?.emit("cursor-move", { x, y });
     }
 
     sendUndo() {
-        this.socket?.emit('undo');
+        this.socket?.emit("undo");
     }
 
     sendRedo() {
-        this.socket?.emit('redo');
+        this.socket?.emit("redo");
     }
 
     ping() {
-        this.socket?.emit('ping');
+        this.socket?.emit("ping");
     }
 
-    // ---- local pub/sub ----
     on(event, callback) {
-        if (!this.callbacks[event]) this.callbacks[event] = [];
+        if (!this.callbacks[event]) {
+            this.callbacks[event] = [];
+        }
+
         this.callbacks[event].push(callback);
+
         return () => this.off(event, callback);
     }
 
     off(event, callback) {
         if (!this.callbacks[event]) return;
-        this.callbacks[event] = this.callbacks[event].filter((fn) => fn !== callback);
+
+        this.callbacks[event] = this.callbacks[event].filter(
+            (fn) => fn !== callback
+        );
     }
 
     _emitLocal(event, data) {
@@ -147,7 +192,7 @@ class SocketManager {
             try {
                 cb(data);
             } catch (err) {
-                console.error(`Callback error for "${event}":`, err);
+                console.error(err);
             }
         });
     }
@@ -157,14 +202,18 @@ class SocketManager {
     }
 
     disconnect() {
-        try {
-            this.socket?.disconnect();
-        } catch (_err) {
-            // ignore
-        }
+        if (!this.socket) return;
+
+        console.log("🔌 Disconnect");
+
+        this.socket.removeAllListeners();
+        this.socket.disconnect();
+        this.socket = null;
+        this.isConnected = false;
+        this.connectPromise = null;
     }
 }
 
-// One shared instance for the whole app (mirrors the old global `wsManager`).
 const socketManager = new SocketManager();
+
 export default socketManager;
