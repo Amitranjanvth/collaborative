@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { generateRoomId } from '../utils/roomUtils';
+import { generateRoomId } from '../utils/generate.roomId.js';
 
 import '../pages/Home.css';
 
@@ -134,7 +134,7 @@ export default function Home() {
                                 onKeyPress={(e) => handleEnterKey(e, handleCreateRoom)}
                             />
                         </div>
-                        <button className="btn btn-primary" >
+                        <button className="btn btn-primary" onClick={handleCreateRoom}>
                             Create Room
                         </button>
                         {createdRoom && (
