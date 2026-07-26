@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { generateRoomId } from '../utils/roomUtils';
 
 import '../pages/Home.css';
 
@@ -28,7 +29,7 @@ export default function Home() {
             return;
         }
 
-        //const roomId = generateRoomId();
+        const roomId = generateRoomId();
         setCreatedRoom({ roomId, capacity });
 
         localStorage.setItem('userName', trimmedName);
@@ -87,22 +88,22 @@ export default function Home() {
                             id="userName"
                             placeholder="e.g., John Doe"
                             maxLength={30}
-                         //   value={userName}
-                          //  onChange={(e) => setUserName(e.target.value)}
-                          //  onKeyPress={(e) => handleEnterKey(e, mode === 'create' ? handleCreateRoom : handleJoinRoom)}
+                            value={userName}
+                            onChange={(e) => setUserName(e.target.value)}
+                            onKeyPress={(e) => handleEnterKey(e, mode === 'create' ? handleCreateRoom : handleJoinRoom)}
                         />
                     </div>
 
                     <div className="toggle-buttons">
                         <button
                             className={`toggle-btn ${mode === 'create' ? 'active' : ''}`}
-                          //  onClick={() => setMode('create')}
+                           onClick={() => setMode('create')}
                         >
                             Create Room
                         </button>
                         <button
                             className={`toggle-btn ${mode === 'join' ? 'active' : ''}`}
-                        //    onClick={() => setMode('join')}
+                           onClick={() => setMode('join')}
                         >
                             Join Room
                         </button>
@@ -117,8 +118,8 @@ export default function Home() {
                                 placeholder="e.g., Team Design"
                                 maxLength={50}
                                 value={roomName}
-                               // onChange={(e) => setRoomName(e.target.value)}
-                               //onKeyPress={(e) => handleEnterKey(e, handleCreateRoom)}
+                               onChange={(e) => setRoomName(e.target.value)}
+                               onKeyPress={(e) => handleEnterKey(e, handleCreateRoom)}
                             />
                         </div>
                         <div className="form-group">
@@ -129,8 +130,8 @@ export default function Home() {
                                 min={2}
                                 max={20}
                                 value={capacity}
-                              //  onChange={(e) => setCapacity(Number(e.target.value))}
-                               // onKeyPress={(e) => handleEnterKey(e, handleCreateRoom)}
+                                onChange={(e) => setCapacity(Number(e.target.value))}
+                                onKeyPress={(e) => handleEnterKey(e, handleCreateRoom)}
                             />
                         </div>
                         <button className="btn btn-primary" >
@@ -154,8 +155,8 @@ export default function Home() {
                                 placeholder="e.g., ABC123DEF456"
                                 maxLength={20}
                                 value={joinRoomId}
-                            //    onChange={(e) => setJoinRoomId(e.target.value)}
-                            //    onKeyPress={(e) => handleEnterKey(e, handleJoinRoom)}
+                              onChange={(e) => setJoinRoomId(e.target.value)}
+                             onKeyPress={(e) => handleEnterKey(e, handleJoinRoom)}
                             />
                         </div>
                         <button className="btn btn-secondary" onClick={handleJoinRoom}>
