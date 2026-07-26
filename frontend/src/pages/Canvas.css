@@ -1,0 +1,472 @@
+.canvas-page {
+    --primary-color: #59afd4;
+    --secondary-color: #1e3c72;
+    --accent-color: #254c64;
+    --danger-color: #1f5d81;
+    --success-color: #124563;
+    --bg-dark: #1a1a2e;
+    --bg-light: #f8fafc;
+    --text-light: #fff;
+    --text-dark: #1e293b;
+    --border-color: #e2e8f0;
+    --sidebar-width: 280px;
+
+    font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg-light);
+    color: var(--text-dark);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.canvas-page .navbar {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: var(--text-light);
+    padding: 18px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 20px rgba(126, 34, 206, 0.3);
+    flex-wrap: wrap;
+    gap: 15px;
+    position: relative;
+    z-index: 100;
+}
+
+.canvas-page .navbar::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent-color), var(--danger-color), var(--accent-color));
+}
+
+.canvas-page .navbar-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.canvas-page .room-title {
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.canvas-page .room-info {
+    display: flex;
+    gap: 10px;
+}
+
+.canvas-page .badge {
+    background: rgba(255, 255, 255, 0.25);
+    padding: 6px 14px;
+    border-radius: 25px;
+    font-size: 0.85rem;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    font-weight: 600;
+}
+
+.canvas-page .navbar-center {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.canvas-page .users-count {
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.canvas-page .users-list {
+    display: flex;
+    gap: 8px;
+}
+
+.canvas-page .user-badge {
+    background: rgba(255, 255, 255, 0.25);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    animation: slideIn 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    font-weight: 600;
+}
+
+.canvas-page .navbar-right {
+    display: flex;
+    gap: 10px;
+}
+
+.canvas-page .btn-icon {
+    background: rgba(255, 255, 255, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: var(--text-light);
+    padding: 10px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    font-weight: 700;
+    backdrop-filter: blur(10px);
+}
+
+.canvas-page .btn-icon:hover {
+    background: rgba(255, 255, 255, 0.35);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.canvas-page .btn-icon.danger:hover {
+    background: var(--danger-color);
+    border-color: var(--danger-color);
+}
+
+.canvas-page .main-container {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+.canvas-page .toolbar-sidebar {
+    width: var(--sidebar-width);
+    background: white;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.08);
+    overflow-y: auto;
+    border-right: 3px solid #f1f5f9;
+}
+
+.canvas-page .tool-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.canvas-page .tool-group:last-child {
+    border-bottom: none;
+}
+
+.canvas-page .tool-group label {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #64748b;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+.canvas-page .tool-btn {
+    background: #f8fafc;
+    border: 2px solid var(--border-color);
+    padding: 12px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    color: #475569;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.canvas-page .tool-btn:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    transform: translateX(5px);
+    box-shadow: 0 4px 12px rgba(126, 34, 206, 0.2);
+}
+
+.canvas-page .tool-btn.active {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: white;
+    border-color: transparent;
+    box-shadow: 0 6px 20px rgba(126, 34, 206, 0.4);
+}
+
+.canvas-page .tool-btn.danger-btn {
+    border-color: var(--danger-color);
+    color: var(--danger-color);
+}
+
+.canvas-page .tool-btn.danger-btn:hover {
+    background: var(--danger-color);
+    color: white;
+}
+
+.canvas-page .tool-btn.download-btn {
+    background: linear-gradient(135deg, var(--accent-color) 0%, var(--danger-color) 100%);
+    color: white;
+    border-color: transparent;
+    box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+}
+
+.canvas-page .tool-btn.download-btn:hover {
+    transform: translateX(5px);
+    box-shadow: 0 6px 20px rgba(245, 158, 11, 0.5);
+}
+
+.canvas-page .color-picker-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-direction: column;
+}
+
+.canvas-page .color-picker-container input[type='color'] {
+    width: 100%;
+    height: 50px;
+    border: 3px solid var(--border-color);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.canvas-page .color-picker-container input[type='color']:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.canvas-page .color-preview {
+    width: 100%;
+    height: 40px;
+    border-radius: 8px;
+    border: 3px solid var(--border-color);
+}
+
+.canvas-page input[type='range'] {
+    width: 100%;
+    height: 8px;
+    accent-color: var(--primary-color);
+    cursor: pointer;
+}
+
+.canvas-page .stroke-display {
+    background: #f8fafc;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-weight: 700;
+    text-align: center;
+    border: 2px solid var(--border-color);
+    font-size: 0.9rem;
+}
+
+.canvas-page .canvas-container {
+    flex: 1;
+    position: relative;
+    background: linear-gradient(135deg, #f8fafc 0%, #e0e7ff 100%);
+    overflow: hidden;
+    box-shadow: inset 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.canvas-page #canvas,
+.canvas-page #remoteCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    cursor: crosshair;
+}
+
+.canvas-page #remoteCanvas {
+    pointer-events: none;
+    z-index: 1;
+}
+
+.canvas-page #canvas {
+    z-index: 2;
+}
+
+.canvas-page .cursors-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.canvas-page .remote-cursor {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    pointer-events: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.canvas-page .cursor-pointer {
+    width: 100%;
+    height: 100%;
+    border: 3px solid;
+    border-radius: 50%;
+    background: transparent;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.canvas-page .cursor-label {
+    position: absolute;
+    bottom: 28px;
+    left: 12px;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.canvas-page .info-bar {
+    background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+    color: var(--text-light);
+    padding: 12px 25px;
+    display: flex;
+    justify-content: space-around;
+    gap: 20px;
+    font-size: 0.9rem;
+    border-top: 3px solid var(--primary-color);
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.canvas-page .info-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+}
+
+.canvas-page #statusDisplay {
+    padding: 4px 12px;
+    background: rgba(93, 126, 181, 0.2);
+    border-radius: 6px;
+    border: 1px solid rgba(33, 78, 102, 0.4);
+}
+
+.canvas-page #statusDisplay.error {
+    background: rgba(52, 49, 129, 0.2);
+    color: #ef5e44;
+    border-color: rgba(17, 117, 189, 0.4);
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(-20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.canvas-page .toolbar-sidebar::-webkit-scrollbar {
+    width: 8px;
+}
+
+.canvas-page .toolbar-sidebar::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+.canvas-page .toolbar-sidebar::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 4px;
+}
+
+.canvas-page .toolbar-sidebar::-webkit-scrollbar-thumb:hover {
+    background: var(--secondary-color);
+}
+
+@media (max-width: 1024px) {
+    .canvas-page { --sidebar-width: 240px; }
+    .canvas-page .toolbar-sidebar { padding: 15px; gap: 20px; }
+    .canvas-page .tool-btn { padding: 10px 14px; font-size: 0.85rem; }
+}
+
+@media (max-width: 768px) {
+    .canvas-page { --sidebar-width: 200px; }
+
+    .canvas-page .navbar {
+        padding: 15px 18px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .canvas-page .navbar-left,
+    .canvas-page .navbar-center,
+    .canvas-page .navbar-right {
+        width: 100%;
+    }
+
+    .canvas-page .toolbar-sidebar {
+        width: var(--sidebar-width);
+        padding: 12px;
+        gap: 15px;
+    }
+
+    .canvas-page .tool-group {
+        gap: 10px;
+        padding-bottom: 15px;
+    }
+
+    .canvas-page .tool-group label {
+        font-size: 0.85rem;
+    }
+
+    .canvas-page .tool-btn {
+        padding: 10px 12px;
+        font-size: 0.8rem;
+    }
+
+    .canvas-page .color-picker-container input[type='color'] {
+        height: 45px;
+    }
+
+    .canvas-page .info-bar {
+        padding: 10px 15px;
+        font-size: 0.85rem;
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 480px) {
+    .canvas-page { --sidebar-width: 70px; }
+
+    .canvas-page .toolbar-sidebar {
+        padding: 10px 5px;
+    }
+
+    .canvas-page .tool-group label {
+        font-size: 0.7rem;
+        display: none;
+    }
+
+    .canvas-page .tool-btn {
+        padding: 8px;
+        font-size: 1.2rem;
+        justify-content: center;
+    }
+
+    .canvas-page .tool-btn span {
+        display: none;
+    }
+
+    .canvas-page .color-picker-container input[type='color'] {
+        height: 40px;
+    }
+
+    .canvas-page .stroke-display {
+        font-size: 0.75rem;
+        padding: 6px 8px;
+    }
+}
