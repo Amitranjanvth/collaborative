@@ -1,23 +1,35 @@
-import dotenv from "dotenv";
-import http from "http";
+import http from 'http';
+import { Server as SocketIOServer } from 'socket.io';
+import { createApp } from './app.js';
+import { registerSocketHandlers } from './sockets/index.js';
+import { config } from './config/index.js';
 
-import app from "./app.js";
-import initializeSocket from "./socket.js";
-
-dotenv.config();
-
+const app = createApp();
 const server = http.createServer(app);
 
-initializeSocket(server);
-
-const PORT = process.env.PORT || 3000;
-
-server.listen(PORT, () => {
-    console.log(`
-========================================
-   Collaborative Canvas Backend
-========================================
-🚀 Server running on http://localhost:${PORT}
-========================================
-`);
+const io = new SocketIOServer(server, {
+    cors: {
+        origin: config.corsOrigin,
+        methods: ['GET', 'POST']
+    }
 });
+
+registerSocketHandlers(io);
+
+server.listen(config.port, () => {
+    console.log(`
+   Collaborative Canvas Server
+Server running on port ${config.port}
+Stats: http://localhost:${config.port}/stats
+    `);
+});
+
+process.on('SIGTERM', () => {
+    console.log('Shutting down...');
+    server.close(() => {
+        console.log('Server closed');
+        process.exit(0);
+    });
+});
+
+export default server;
