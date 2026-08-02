@@ -35,17 +35,12 @@ class SocketManager {
                 this.connectPromise = null;
                 reject(new Error("Socket connection timeout"));
             }, CONNECT_TIMEOUT_MS);
+            console.log("URL =", url);
 
-            this.socket = io(url, {
-                transports: ["websocket", "polling"],
-                reconnection: true,
-                reconnectionAttempts: MAX_RECONNECT_ATTEMPTS,
-                reconnectionDelay: RECONNECT_DELAY,
-                reconnectionDelayMax: 5000,
-                timeout: CONNECT_TIMEOUT_MS,
-                autoConnect: true,
-            });
-
+         this.socket = io("https://collaborative-drawverse.onrender.com", {
+  path: "/socket.io",
+  transports: ["websocket", "polling"],
+});
             this.socket.once("connect", () => {
                 console.log("✅ Connected:", this.socket.id);
 
